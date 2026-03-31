@@ -1,0 +1,774 @@
+<html><head><meta charset="utf-8"/><title>Reporte de Pruebas</title><style type="text/css">html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+body {
+  padding: 2rem 1rem;
+  font-size: 0.85rem;
+}
+.jesthtml-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: #777;
+  margin-top: 0.5rem;
+}
+
+/** SUMMARY */
+#summary {
+  color: #333;
+  margin: 2rem 0;
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 2rem;
+  background: #eee;
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 2rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
+
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: #4f8a10;
+  border-left: 0.4rem solid #4f8a10;
+  padding-left: 0.5rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: #d8000c;
+  border-left: 0.4rem solid #d8000c;
+  padding-left: 0.5rem;
+}
+.summary-pending {
+  color: #9f6000;
+  border-left: 0.4rem solid #9f6000;
+  padding-left: 0.5rem;
+}
+.summary-empty {
+  color: #999;
+  border-left: 0.4rem solid #999;
+}
+
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: #dff2bf;
+  color: #4f8a10;
+}
+.test-result.failed {
+  background-color: #ffbaba;
+  color: #d8000c;
+}
+.test-result.pending {
+  background-color: #ffdf61;
+  color: #9f6000;
+}
+
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-suitename {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.75rem;
+}
+
+.failureMessages {
+  padding: 0 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed #d8000c;
+}
+.failureMessages.suiteFailure {
+  border-top: none;
+}
+.failureMsg {
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+
+.suite-container {
+  margin-bottom: 2rem;
+}
+.suite-container > input[type="checkbox"] {
+  position: absolute;
+  left: -100vw;
+}
+.suite-container label {
+  display: block;
+}
+.suite-container .suite-tests {
+  overflow-y: hidden;
+  height: 0;
+}
+.suite-container > input[type="checkbox"]:checked ~ .suite-tests {
+  height: auto;
+  overflow: visible;
+}
+.suite-info {
+  padding: 1rem;
+  background-color: #eee;
+  color: #777;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.suite-info:hover {
+  background-color: #ddd;
+  cursor: pointer;
+}
+.suite-info .suite-path {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+.suite-info .suite-time {
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.75rem;
+}
+.suite-info .suite-time.warn {
+  background-color: #d8000c;
+  color: #fff;
+}
+.suite-info:before {
+  content: "\2303";
+  display: inline-block;
+  margin-right: 0.5rem;
+  transform: rotate(0deg);
+}
+.suite-container > input[type="checkbox"]:checked ~ label .suite-info:before {
+  transform: rotate(180deg);
+}
+
+/* CONSOLE LOGS */
+.suite-consolelog {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: #efefef;
+}
+.suite-consolelog-header {
+  font-weight: bold;
+}
+.suite-consolelog-item {
+  padding: 0.5rem;
+}
+.suite-consolelog-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-consolelog-item-origin {
+  color: #777;
+  font-weight: bold;
+}
+.suite-consolelog-item-message {
+  color: #000;
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* OBSOLETE SNAPSHOTS */
+.suite-obsolete-snapshots {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: #ffbaba;
+  color: #d8000c;
+}
+.suite-obsolete-snapshots-header {
+  font-weight: bold;
+}
+.suite-obsolete-snapshots-item {
+  padding: 0.5rem;
+}
+.suite-obsolete-snapshots-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-obsolete-snapshots-item-message {
+  color: #000;
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+</style></head><body><div class="jesthtml-content"><header><h1 id="title">Reporte de Pruebas</h1></header><div id="metadata-container"><div id="timestamp">Started: 2026-03-30 20:34:46</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (5)</div><div class="summary-passed ">5 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (15)</div><div class="summary-passed ">15 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div></div></div><div id="suite-1" class="suite-container"><input id="collapsible-0" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-0"><div class="suite-info"><div class="suite-path">C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js</div><div class="suite-time warn">37.549s</div></div></label><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Crear Medicamento</div><div class="test-title">Crear medicamento valido</div><div class="test-status">passed</div><div class="test-duration">10.965s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Crear Medicamento</div><div class="test-title">Crear con nombre muy corto</div><div class="test-status">passed</div><div class="test-duration">9.664s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Crear Medicamento</div><div class="test-title">Crear con precio negativo</div><div class="test-status">passed</div><div class="test-duration">9.353s</div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:9:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:95:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">========== INICIANDO PRUEBAS DE CREAR ==========</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:10:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:95:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Abriendo navegador Edge</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:15:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Haciendo login primero</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:22:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Login completado</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:34:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Escribiendo nombre: Aspirina</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:38:13)</pre><pre class="suite-consolelog-item-message">Paso 2: Escribiendo precio: 250</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:42:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Escribiendo stock: 80</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:46:13)</pre><pre class="suite-consolelog-item-message">Paso 4: Haciendo clic en boton guardar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:50:13)</pre><pre class="suite-consolelog-item-message">Paso 5: Verificando que aparecio en la tabla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:52:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Contenido de la tabla: Aceptaminofen $25 100 EditarEliminar
+Ibuprofeno $200 50 EditarEliminar
+Aspirina $250 80 EditarElimin</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:54:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 6: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:57:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: crear-valido.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:63:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Escribiendo nombre corto: Pa (solo 2 letras)</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:67:13)</pre><pre class="suite-consolelog-item-message">Paso 2: Escribiendo precio: 100</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:71:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Escribiendo stock: 10</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:75:13)</pre><pre class="suite-consolelog-item-message">Paso 4: Haciendo clic en guardar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:79:13)</pre><pre class="suite-consolelog-item-message">Paso 5: Leyendo mensaje de error</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:81:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Error: El nombre debe tener al menos 3 letras</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:83:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 6: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:86:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: crear-corto.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:92:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Escribiendo nombre: Ibuprofeno</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:96:13)</pre><pre class="suite-consolelog-item-message">Paso 2: Escribiendo precio negativo: -50</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:100:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Escribiendo stock: 20</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:104:13)</pre><pre class="suite-consolelog-item-message">Paso 4: Haciendo clic en guardar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:108:13)</pre><pre class="suite-consolelog-item-message">Paso 5: Leyendo mensaje de error</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:110:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Error: El precio debe ser mayor a 0</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:112:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 6: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:115:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: crear-negativo.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:27:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:154:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Cerrando navegador</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\crear.test.js:30:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">========== PRUEBAS FINALIZADAS ==========
+</pre></div></div></div><div id="suite-2" class="suite-container"><input id="collapsible-1" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-1"><div class="suite-info"><div class="suite-path">C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js</div><div class="suite-time warn">28.903s</div></div></label><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Login</div><div class="test-title">Login con usuario y contrasena correctos</div><div class="test-status">passed</div><div class="test-duration">11.837s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Login</div><div class="test-title">Login con contrasena incorrecta</div><div class="test-status">passed</div><div class="test-duration">10.655s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Login</div><div class="test-title">Login con campos vacios</div><div class="test-status">passed</div><div class="test-duration">6.308s</div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:9:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:246:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">========== INICIANDO NUEVA PRUEBA ==========</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:10:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:246:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Abriendo navegador Edge</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:14:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Pagina cargada</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:26:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Escribiendo usuario: farmacia_salud</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:30:13)</pre><pre class="suite-consolelog-item-message">Paso 2: Escribiendo contrasena: 20242525</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:34:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Haciendo clic en boton ingresar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:38:13)</pre><pre class="suite-consolelog-item-message">Paso 4: Esperando que cargue el panel principal</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:43:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 5: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:46:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: login-correcto.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:19:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:254:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Cerrando navegador</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:22:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">========== PRUEBA FINALIZADA ==========
+</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:9:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:246:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">========== INICIANDO NUEVA PRUEBA ==========</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:10:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:246:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Abriendo navegador Edge</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:14:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Pagina cargada</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:52:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Escribiendo usuario correcto: farmacia_salud</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:56:13)</pre><pre class="suite-consolelog-item-message">Paso 2: Escribiendo contrasena incorrecta: 12345</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:60:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Haciendo clic en boton ingresar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:64:13)</pre><pre class="suite-consolelog-item-message">Paso 4: Leyendo mensaje de error</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:66:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Mensaje de error: Usuario o clave incorrectos</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:68:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 5: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:71:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: login-error.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:19:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:254:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Cerrando navegador</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:22:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">========== PRUEBA FINALIZADA ==========
+</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:9:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:246:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">========== INICIANDO NUEVA PRUEBA ==========</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:10:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:246:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Abriendo navegador Edge</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:14:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Pagina cargada</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:77:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Haciendo clic en ingresar sin escribir nada</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:81:13)</pre><pre class="suite-consolelog-item-message">Paso 2: Leyendo mensaje de error</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:83:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Mensaje de error: Usuario o clave incorrectos</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:85:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 3: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:88:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: login-vacio.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:19:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:254:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Cerrando navegador</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\login.test.js:22:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">========== PRUEBA FINALIZADA ==========
+</pre></div></div></div><div id="suite-3" class="suite-container"><input id="collapsible-2" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-2"><div class="suite-info"><div class="suite-path">C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js</div><div class="suite-time warn">14.367s</div></div></label><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Editar Medicamento</div><div class="test-title">El boton editar existe</div><div class="test-status">passed</div><div class="test-duration">2.152s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Editar Medicamento</div><div class="test-title">El boton editar es visible</div><div class="test-status">passed</div><div class="test-duration">2.144s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Editar Medicamento</div><div class="test-title">Cada fila tiene su boton editar</div><div class="test-status">passed</div><div class="test-duration">2.127s</div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:9:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:95:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">========== INICIANDO PRUEBAS DE EDITAR ==========</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:10:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:95:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Abriendo navegador Edge</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:15:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Haciendo login</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:22:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Login completado</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:34:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Buscando todos los botones de editar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:36:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Cantidad de botones encontrados: 7</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:40:13)</pre><pre class="suite-consolelog-item-message">Paso 2: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:43:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: editar-existe.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:49:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Seleccionando el primer boton editar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:51:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 2: Verificando si es visible</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:53:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Boton visible: true</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:57:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:60:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: editar-visible.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:66:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Contando las filas de la tabla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:68:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Filas encontradas: 7</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:70:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 2: Contando los botones de editar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:72:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Botones de editar: 7</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:74:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 3: Verificando que cada fila tenga un boton</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:76:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Cada fila tiene boton: true</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:80:13)</pre><pre class="suite-consolelog-item-message">Paso 4: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:83:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: editar-filas.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:27:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:154:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Cerrando navegador</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\editar.test.js:30:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">========== PRUEBAS FINALIZADAS ==========
+</pre></div></div></div><div id="suite-4" class="suite-container"><input id="collapsible-3" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-3"><div class="suite-info"><div class="suite-path">C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js</div><div class="suite-time warn">14.475s</div></div></label><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Eliminar Medicamento</div><div class="test-title">El boton eliminar existe</div><div class="test-status">passed</div><div class="test-duration">2.11s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Eliminar Medicamento</div><div class="test-title">El boton eliminar es visible</div><div class="test-status">passed</div><div class="test-duration">2.197s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Eliminar Medicamento</div><div class="test-title">Hay al menos un medicamento para eliminar</div><div class="test-status">passed</div><div class="test-duration">2.141s</div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:9:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:95:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">========== INICIANDO PRUEBAS DE ELIMINAR ==========</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:10:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:95:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Abriendo navegador Edge</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:15:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Haciendo login</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:22:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Login completado</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:34:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Buscando todos los botones de eliminar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:36:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Cantidad de botones encontrados: 7</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:40:13)</pre><pre class="suite-consolelog-item-message">Paso 2: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:43:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: eliminar-existe.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:49:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Seleccionando el primer boton eliminar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:51:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 2: Verificando si es visible</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:53:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Boton visible: true</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:57:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:60:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: eliminar-visible.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:66:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Obteniendo el contenido de la tabla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:68:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Longitud del texto encontrado: 234 caracteres</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:71:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Hay medicamentos en la lista: true</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:75:13)</pre><pre class="suite-consolelog-item-message">Paso 2: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:78:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: eliminar-contenido.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:27:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:154:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Cerrando navegador</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\eliminar.test.js:30:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">========== PRUEBAS FINALIZADAS ==========
+</pre></div></div></div><div id="suite-5" class="suite-container"><input id="collapsible-4" type="checkbox" class="toggle" checked="checked"/><label for="collapsible-4"><div class="suite-info"><div class="suite-path">C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js</div><div class="suite-time warn">14.632s</div></div></label><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Leer Medicamentos</div><div class="test-title">La tabla de medicamentos se carga</div><div class="test-status">passed</div><div class="test-duration">2.113s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Leer Medicamentos</div><div class="test-title">Hay al menos un medicamento en la lista</div><div class="test-status">passed</div><div class="test-duration">2.245s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Pruebas de Leer Medicamentos</div><div class="test-title">Los medicamentos tienen botones de editar y eliminar</div><div class="test-status">passed</div><div class="test-duration">2.224s</div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:9:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:95:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">========== INICIANDO PRUEBAS DE LEER ==========</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:10:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:95:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Abriendo navegador Edge</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:15:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Haciendo login</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:22:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Login completado</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:34:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Localizando la tabla de medicamentos</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:36:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 2: Verificando que es visible</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:38:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Tabla visible: true</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:42:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:45:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: leer-tabla.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:51:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Obteniendo el texto de la tabla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:53:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 2: Texto encontrado (primeros 100 caracteres): Aceptaminofen $25 100 EditarEliminar
+Ibuprofeno $200 50 EditarEliminar
+Aspirina $250 80 EditarElimin</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:54:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Longitud total: 234</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:58:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:61:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: leer-lista.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:67:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:316:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:252:3)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:126:9)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Paso 1: Buscando botones de editar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:69:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Botones de editar encontrados: 7</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:71:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Paso 2: Buscando botones de eliminar</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:73:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Botones de eliminar encontrados: 7</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:77:13)</pre><pre class="suite-consolelog-item-message">Paso 3: Tomando captura de pantalla</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:80:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">Captura guardada: leer-botones.png</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:27:13)
+    at Promise.then.completed (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:298:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\utils.js:231:10)
+    at _callCircusHook (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:281:40)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:154:7)
+    at _runTestsForDescribeBlock (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:121:9)
+    at run (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\run.js:71:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:122:21)
+    at jestAdapter (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:19)
+    at runTestInternal (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:367:16)
+    at runTest (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\node_modules\jest-runner\build\runTest.js:444:34)</pre><pre class="suite-consolelog-item-message">Cerrando navegador</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at Object.log (C:\Users\Anderson Agames\Desktop\proyecto-automatizacion-CRUD\tests\leer.test.js:30:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)</pre><pre class="suite-consolelog-item-message">========== PRUEBAS FINALIZADAS ==========
+</pre></div></div></div></div></body></html>

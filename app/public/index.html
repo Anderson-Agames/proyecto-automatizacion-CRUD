@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Farmacia</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+            background: #e0f2fe;
+        }
+        .contenedor {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h1 { color: #075985; }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        input, button {
+            margin: 5px;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .cerrar {
+            background: #dc2626;
+            margin-bottom: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #0284c7;
+            color: white;
+        }
+        .info-login {
+            background: #f1f5f9;
+            padding: 10px;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div id="panelLogin">
+            <h2>Acceso al Sistema</h2>
+            <input type="text" id="txtUsuario" placeholder="Usuario">
+            <input type="password" id="txtClave" placeholder="Contraseña">
+            <button id="btnLogin">Ingresar</button>
+            <div id="errorLogin" class="error"></div>
+            <div class="info-login">
+                Usuario: farmacia_salud | Contraseña: 20242525
+            </div>
+        </div>
+
+        <div id="panelApp" style="display:none;">
+            <button id="btnCerrar" class="cerrar">Cerrar Sesión</button>
+            <h1>Farmacia</h1>
+            
+            <div>
+                <h3>Agregar Medicamento</h3>
+                <input type="text" id="nombreMed" placeholder="Nombre (3-35 letras)">
+                <input type="number" id="precioMed" placeholder="Precio">
+                <input type="number" id="stockMed" placeholder="Stock">
+                <button id="btnAgregar">Guardar</button>
+                <div id="errorForm" class="error"></div>
+            </div>
+
+            <div>
+                <h3>Lista de Medicamentos</h3>
+                <table id="tablaMedicamentos">
+                    <thead>
+                        <tr><th>Nombre</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody id="cuerpoTabla"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
